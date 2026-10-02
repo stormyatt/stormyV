@@ -134,6 +134,29 @@
   - type: TriggerOnActivateImplant
   - type: CreateHitmanCardOnTrigger
 
+#arcanist
+
+- type: entity
+  parent: [ BaseSubdermalImplant, StorePresetWizMind ]
+  id: WizMindSubImplant
+  name: WizMind implant
+  description: This implant lets the user access a wizard federation's uplink at will.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+    implantAction: ActionOpenWizardStoreImplant
+    whitelist:
+      components:
+      - Hands
+  - type: Store
+    balance:
+      balance: 100
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+        requireInputValidation: false
+
 # K9 ID card implant
 
 - type: entity

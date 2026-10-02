@@ -37,7 +37,7 @@ public sealed partial class AdminVerbSystem
     private static readonly EntProtoId DefaultConspiratorRule = "Conspirators"; // Harmony
     private static readonly EntProtoId DefaultWizardRule = "Wizard";
     private static readonly EntProtoId DefaultArcanistRule = "Arcanist";
-    private static readonly EntProtoId DefaultHitmanRule = "HitmanRule"; //DV
+    private static readonly EntProtoId DefaultHitmanRule = "Hitman"; //DV
     private static readonly EntProtoId DefaultNinjaRule = "NinjaSpawn";
     private static readonly ProtoId<StartingGearPrototype> PirateGearId = "PirateGear";
 
@@ -292,10 +292,10 @@ public sealed partial class AdminVerbSystem
                 _antag.ForceMakeAntag<ArcanistRuleComponent>(targetPlayer, DefaultArcanistRule);
             },
             Impact = LogImpact.High,
-            Message = string.Join(": ", hitmanName, Loc.GetString("admin-verb-text-make-arcanist")),
+            Message = string.Join(": ", arcanistName, Loc.GetString("admin-verb-text-make-arcanist")),
         };
-        args.Verbs.Add(hitman);
-        // end DeltaV additions - add hitman
+        args.Verbs.Add(arcanist);
+        // end DeltaV additions - add arcanist
         // Harmony start
         var conspiratorName = Loc.GetString("admin-verb-text-make-conspirator");
         Verb conspirator = new()

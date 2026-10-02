@@ -60,7 +60,6 @@
 # Wizard federation but more (wizlink)
 - type: entity
   id: StorePresetWizMind
-  abstract: true
   components:
   - type: Store
     name: store-preset-name-wizmind

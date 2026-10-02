@@ -1,0 +1,32 @@
+- type: entity
+  parent: WeaponWandFocusBase
+  id: BasicWand
+  name: wand
+  description: a basic wand for casting spells
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
+  - type: Item
+    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
+
+- type: entity
+  parent: WeaponStaffFocusBase
+  id: BasicStaff
+  name: Staff
+  description: a basic staff for casting bigger spells
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
+  - type: Item
+    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
+
+- type: entity
+  parent: WeaponCrookFocusBase
+  id: BasicCrook
+  name: Crook
+  description: a basic crook for casting the biggest spells
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
+  - type: Item
+    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi

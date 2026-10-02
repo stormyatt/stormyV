@@ -1,0 +1,58 @@
+- type: entity
+  abstract: true
+  parent: [ BaseItem, BaseMagicalContraband ]
+  id: WeaponWandFocusBase
+  components:
+  - type: Item
+    heldPrefix: spellFocus
+    size: Small
+  - type: Gun
+    fireRate: 0.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: AmmoCounter
+  - type: Tag
+    tags:
+    - WizardWand
+    - SpellFocus
+
+- type: entity
+  abstract: true
+  parent: [ BaseItem, BaseMagicalContraband ]
+  id: WeaponStaffFocusBase
+  components:
+  - type: Item
+    heldPrefix: spellFocus
+    shape:
+    - 0,0,0,3
+  - type: Gun
+    fireRate: 0.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: AmmoCounter
+  - type: Tag
+    tags:
+    - WizardWand
+    - SpellFocus
+
+- type: entity
+  abstract: true
+  parent: [ BaseItem, BaseMagicalContraband ]
+  id: WeaponCrookFocusBase
+  components:
+  - type: Item
+    heldPrefix: spellFocus
+    shape:
+    - 0,0,1,3
+  - type: Gun
+    fireRate: 0.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+  - type: AmmoCounter
+  - type: Tag
+    tags:
+    - WizardWand
+    - SpellFocus

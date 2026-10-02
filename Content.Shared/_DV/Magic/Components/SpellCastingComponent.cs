@@ -5,11 +5,11 @@ namespace Content.Shared._DV.Magic.Components;
 public sealed partial class SpellCastingComponent : Component
 {
     [DataField]
-    public float MaxSp = 100;
+    public double MaxSp = 100;
 
     [DataField]
-    public float CurrentSp = 100;
+    public double CurrentSp = 100;
 
     [DataField]
-    public float SpRegen = 0.25;
+    public double SpRegen = 0.25;
 }

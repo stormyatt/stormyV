@@ -1,13 +1,7 @@
 - type: entity
-  abstract: true
   parent: BaseGameRule
   id: Arcanist
   components:
-  - type: AntagRandomObjectives
-    sets:
-    - groups: ArcanistBigObjectiveGroup
-    - groups: ArcanistSmallObjectiveGroup
-    maxDifficulty: 3
   - type: GameRule
     minPlayers: 15
     delay:
@@ -24,22 +18,24 @@
       blacklist:
         components:
         - AntagImmune
+    - type: AntagRandomObjectives
+      sets:
+      - groups: ArcanistBigObjectiveGroup
+      - groups: ArcanistSmallObjectiveGroup
+      maxDifficulty: 3
       components:
       - type: Spellcaster
-        MaxSp: 100
-        CurrentSp: 100
-        SpRegen: 0.25
       - type: ActionGrant
         actions:
         - ActionWizardStore
-      - type: Store
-        parent: StorePresetWizMind
+      #i hate this but i guess i have to
+      - type: StorePresetWizMind
         balance:
           WizCoin: 100
+      - type: NpcFactionMember
+        factions:
+          - Wizard
       mindRoles:
       - MindRoleArcanist
-      - type: NpcFactionMember
-      factions:
-        - Wizard
   - type: DynamicRuleCost
     cost: 150

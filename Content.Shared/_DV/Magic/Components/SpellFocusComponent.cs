@@ -5,5 +5,5 @@ namespace Content.Shared._DV.Magic.Components;
 public sealed partial class SpellFocusComponent : Component
 {
     //wether the focus is disguised as a diffrent item.
-    bool isHidden = false
+    bool isHidden = false;
 }

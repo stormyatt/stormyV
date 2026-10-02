@@ -1,5 +1,12 @@
 - type: entity
   parent: ActionIntrinsicStore
-  id: ActionWizardStore
+  id: ActionOpenWizardStore
   name: Wizard Mind
   description: Opens the mind to learn spells.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    priority: -20
+    icon:
+      sprite: Objects/Devices/communication.rsi
+      state: old-radio
