@@ -4,18 +4,13 @@
   id: WeaponWandFocusBase
   components:
   - type: Item
-    heldPrefix: spellFocus
+    heldPrefix: wand
     size: Small
-  - type: Gun
-    fireRate: 0.5
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-  - type: AmmoCounter
+  - type: Sprite
+    state: icon
   - type: Tag
     tags:
     - WizardWand
-    - SpellFocus
 
 - type: entity
   abstract: true
@@ -23,19 +18,14 @@
   id: WeaponStaffFocusBase
   components:
   - type: Item
-    heldPrefix: spellFocus
+    heldPrefix: wand
     shape:
     - 0,0,0,3
-  - type: Gun
-    fireRate: 0.5
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-  - type: AmmoCounter
+  - type: Sprite
+    state: icon
   - type: Tag
     tags:
     - WizardWand
-    - SpellFocus
 
 - type: entity
   abstract: true
@@ -43,16 +33,11 @@
   id: WeaponCrookFocusBase
   components:
   - type: Item
-    heldPrefix: spellFocus
+    heldPrefix: wand
     shape:
     - 0,0,1,3
-  - type: Gun
-    fireRate: 0.5
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-  - type: AmmoCounter
+  - type: Sprite
+    state: icon
   - type: Tag
     tags:
     - WizardWand
-    - SpellFocus

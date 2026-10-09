@@ -5,7 +5,7 @@ arcanist-role-greeting-human =
     
 
 arcanist-briefing =
-    Use the wiz store to denote what spells and equipment you have.
+    Use the wiz mind to denote what spells and equipment you have.
     use :W to contact other Wizards.
 
 objective-issuer-arcanist = [color=#fa8ce2]Wizard Federation[/color]

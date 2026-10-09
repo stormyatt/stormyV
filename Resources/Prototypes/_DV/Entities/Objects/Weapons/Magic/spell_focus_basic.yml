@@ -6,8 +6,6 @@
   components:
   - type: Sprite
     sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
-  - type: Item
-    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
 
 - type: entity
   parent: WeaponStaffFocusBase
@@ -17,8 +15,6 @@
   components:
   - type: Sprite
     sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
-  - type: Item
-    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
 
 - type: entity
   parent: WeaponCrookFocusBase
@@ -27,6 +23,4 @@
   description: a basic crook for casting the biggest spells
   components:
   - type: Sprite
-    sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
-  - type: Item
     sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi

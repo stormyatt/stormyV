@@ -148,9 +148,9 @@
   name: Arcanist
   components:
   - type: MindRole
-    subtype: role-subtype-Arcanist
+    subtype: role-subtype-arcanist
     antagPrototype: Arcanist
     exclusiveAntag: true
   - type: ArcanistRole
   - type: RoleBriefing
-    briefing: Arcanist-briefing
+    briefing: arcanist-briefing

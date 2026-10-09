@@ -4,9 +4,11 @@
   components:
   - type: GameRule
     minPlayers: 15
-    delay:
-      min: 30
-      max: 60
+  - type: AntagRandomObjectives
+    sets:
+    - groups: ArcanistBigObjectiveGroup
+    - groups: ArcanistSmallObjectiveGroup
+    maxDifficulty: 3
   - type: AntagSelection
     selectionTime: IntraPlayerSpawn
     agentName: arcanist-round-end-agent-name
@@ -14,22 +16,27 @@
     - prefRoles: [ Arcanist ]
       max: 5
       playerRatio: 15
-      lateJoinAdditional: false
+      briefing:
+        text: arcanist-role-greeting-human
+        color: "#fa8ce2"
+        sound: /Audio/Ambience/Antag/changeling_start.ogg
+      startingGear: ArcanistGear
       blacklist:
         components:
         - AntagImmune
-    - type: AntagRandomObjectives
-      sets:
-      - groups: ArcanistBigObjectiveGroup
-      - groups: ArcanistSmallObjectiveGroup
-      maxDifficulty: 3
       components:
-      - type: Spellcaster
+      - type: SpellCaster
       - type: ActionGrant
         actions:
-        - ActionWizardStore
+        - ActionOpenWizardStore
       #i hate this but i guess i have to
-      - type: StorePresetWizMind
+      - type: Store
+        name: store-preset-name-wizmind
+        categories:
+        - WizMindRed
+        - WizMindOrange
+        currencyWhitelist:
+        - WizCoin
         balance:
           WizCoin: 100
       - type: NpcFactionMember
