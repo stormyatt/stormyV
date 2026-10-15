@@ -1,15 +1,32 @@
+using Content.Shared.Alert;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+
 namespace Content.Shared._DV.Magic.Components;
 
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true), AutoGenerateComponentPause]
 public sealed partial class SpellCasterComponent : Component
 {
-    [DataField]
+    //the maxium sp can go
+    [DataField, AutoNetworkedField]
     public double MaxSp = 100;
 
-    [DataField]
+    //the current sp amount
+    [DataField, AutoNetworkedField]
     public double CurrentSp = 100;
 
-    [DataField]
+    //how much soul points is gained a second
+    [DataField, AutoNetworkedField]
     public double SpRegenRate = 0.25;
+
+    /// <summary>
+    /// To avoid continuously updating our data we track the last time we updated so we can extrapolate our current stamina.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
+    [AutoPausedField]
+    public TimeSpan NextUpdate = TimeSpan.Zero;
+
+    [DataField]
+    public ProtoId<AlertPrototype> SoulAlert = "Soul";
 }

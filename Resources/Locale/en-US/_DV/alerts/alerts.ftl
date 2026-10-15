@@ -20,3 +20,6 @@ alert-heavy-clothing-desc = Heavy gear is weighing you down, rendering you [colo
 
 alerts-sunk-claws-name = Claws Protracted
 alerts-sunk-claws-desc = You're digging your claws into the ground. You can't slip but it is hard to move.
+
+alerts-soul-name = Soul
+alerts-soul-desc = Use this to cast magic!

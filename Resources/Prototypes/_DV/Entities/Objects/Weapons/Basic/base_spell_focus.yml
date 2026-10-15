@@ -6,11 +6,11 @@
   - type: Item
     heldPrefix: wand
     size: Small
-  - type: Sprite
-    state: icon
   - type: Tag
     tags:
     - WizardWand
+  - type: StaticPrice
+    price: 100
 
 - type: entity
   abstract: true
@@ -21,11 +21,12 @@
     heldPrefix: wand
     shape:
     - 0,0,0,3
-  - type: Sprite
-    state: icon
   - type: Tag
     tags:
     - WizardWand
+  - type: StaticPrice
+    price: 100
+  
 
 - type: entity
   abstract: true
@@ -36,8 +37,8 @@
     heldPrefix: wand
     shape:
     - 0,0,1,3
-  - type: Sprite
-    state: icon
   - type: Tag
     tags:
     - WizardWand
+  - type: StaticPrice
+    price: 100

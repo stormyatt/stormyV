@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Edited by stormyatt on github, original sprite taken from Flareguy editing a sprite from tg station",
+  "states": [
+    {
+      "name": "soul0"
+    },
+    {
+      "name": "soul10"
+    },
+    {
+      "name": "soul20"
+    },
+    {
+      "name": "soul30"
+    },
+    {
+      "name": "soul40"
+    },
+    {
+      "name": "soul50"
+    },
+    {
+      "name": "soul60"
+    },
+    {
+      "name": "soul70"
+    },
+    {
+      "name": "soul80"
+    },
+    {
+      "name": "soul90"
+    },
+    {
+      "name": "soul100"
+    }
+  ]
+}

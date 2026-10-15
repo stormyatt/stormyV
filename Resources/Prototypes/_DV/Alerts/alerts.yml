@@ -18,3 +18,33 @@
   icons: [ _DV/Actions/sinkclaws/claws-on.png ]
   name: alerts-sunk-claws-name
   description: alerts-sunk-claws-desc
+
+- type: alert
+  id: Soul
+  icons:
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul0
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul10
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul20
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul30
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul40
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul50
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul60
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul70
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul80
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul90
+  - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
+    state: soul100
+  name: alerts-soul-name
+  description: alerts-soul-desc
+  minSeverity: 0
+  maxSeverity: 10
