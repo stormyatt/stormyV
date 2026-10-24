@@ -236,16 +236,16 @@
     TestMedicalObjective: 1
     DefundDepartmentObjective: 1
 
-##hitman
+##ARCANIST
 - type: weightedRandom
   id: ArcanistBigObjectiveGroup
   weights:
-    HitmanObjectiveGroupNice: 1
+    ArcanistObjectiveGroupBigTest: 1
 
 - type: weightedRandom
   id: ArcanistSmallObjectiveGroup
   weights:
-    HitmanObjectiveGroupNice: 1
+    ArcanistObjectiveGroupSmallTest: 1
 
 - type: weightedRandom
   id: ArcanistObjectiveGroupBigTest

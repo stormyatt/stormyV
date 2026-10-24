@@ -26,13 +26,12 @@
 ##small objectives
 
 - type: entity
-  parent: [BaseWizardObjective, BaseFreeObjective]
+  parent: [BaseArcanistObjective, BaseFreeObjective]
   id: ArcanistTestSmallObjective
   name: test arcanist small objective
   description: test arcanist small description
   components:
   - type: Objective
-    difficulty: 1
     icon:
       sprite: Objects/Magic/magicactions.rsi
       state: fireball

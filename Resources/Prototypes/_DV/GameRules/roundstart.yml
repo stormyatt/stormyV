@@ -7,8 +7,9 @@
   - type: AntagRandomObjectives
     sets:
     - groups: ArcanistBigObjectiveGroup
+      maxPicks: 1
     - groups: ArcanistSmallObjectiveGroup
-    maxDifficulty: 3
+    maxDifficulty: 2
   - type: AntagSelection
     selectionTime: IntraPlayerSpawn
     agentName: arcanist-round-end-agent-name

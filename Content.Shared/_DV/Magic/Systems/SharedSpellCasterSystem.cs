@@ -1,18 +1,25 @@
 using System.Linq;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
+using Content.Shared.Database;
+using Content.Shared._DV.Magic.Events;
+using Content.Shared._DV.Magic.Components;
+using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Popups;
 using Content.Shared.Rounding;
 using Content.Shared.Rejuvenate;
-using Content.Shared._DV.Magic.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Magic.Systems;
 
-public abstract partial class SharedSoulSystem : EntitySystem
+public abstract class SharedSpellCasterSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] protected readonly IGameTiming Timing = default!;
 
     public override void Initialize()
     {
@@ -43,15 +50,14 @@ public abstract partial class SharedSoulSystem : EntitySystem
     //updates soul alert
     private void SetSoulAlert(EntityUid uid, SpellCasterComponent? component = null)
     {
-        if (!Resolve(uid, ref component, false) || component.Deleted)
+        if (component == null || component.Deleted)
             return;
-
-        var severity = ContentHelpers.RoundToLevels(component.CurrentSp, component.MaxSp, 10);
+        var severity = ContentHelpers.RoundToLevels(component.CurrentSp, component.MaxSp, 11);
         _alerts.ShowAlert(uid, component.SoulAlert, (short) severity);
     }
 
-    //both consumes soul and checks if the spell can be cast
-    public bool TryConsumeSoul(EntityUid uid, float value, SpellCasterComponent? component = null)
+    //both modifes soul and checks if the spell can be cast
+    public bool TryConsumeSoul(EntityUid uid, double value, SpellCasterComponent? component = null)
     {
         if (!Resolve(uid, ref component, false))
         {
@@ -71,11 +77,69 @@ public abstract partial class SharedSoulSystem : EntitySystem
         return true;
     }
 
+    //check if you have a focus in hand
+    public bool BeforeCastFocusCheck(EntityUid uid)
+    {
+        var FocusQuery = GetEntityQuery<SpellFocusComponent>();
+        IEnumerable<EntityUid> handItems = _hands.EnumerateHeld(uid);
+        foreach (var heldItem in handItems)
+        {
+            if(FocusQuery.TryGetComponent(heldItem, out var comp))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //checks all the requirments. 
+    //parameters: uid = uid of caster, spellcost = spell sp to reduce, requiresOpenHand = if it needs a free hand to cast
+    public bool BeforeCastRequirmentCheck(EntityUid uid, double spCost = 0.0, bool requiresOpenHand = false)
+    {
+        var soulQuery = GetEntityQuery<SpellCasterComponent>();
+        //check if the person even can cast spells first
+        if(!soulQuery.TryGetComponent(uid, out var spellCastComp))
+        {
+            _popup.PopupEntity(Loc.GetString("spellcaster-no-comp"), uid, uid);
+            return false;
+        }
+        //check if they actual have hands 
+        var handsQuery = GetEntityQuery<HandsComponent>();
+        if (!handsQuery.TryGetComponent(uid, out var handsComp))
+        {
+            _popup.PopupEntity(Loc.GetString("spellcaster-no-hand"), uid, uid);
+            return false;
+        }
+        //check if you have a spellfocus
+        if (!BeforeCastFocusCheck(uid))
+        {
+            _popup.PopupEntity(Loc.GetString("spellcaster-no-focus"), uid, uid);
+            return false;
+        }
+        //check for open hand if you need to
+        if (requiresOpenHand)
+        {
+            if (!_hands.TryGetEmptyHand((uid, handsComp), out var pointlessHand)) //a hand because we need one for the function to work 
+            {
+                _popup.PopupEntity(Loc.GetString("spellcaster-no-open-hand"), uid, uid);
+                return false;
+            }
+        }
+        
+        //this has to be last or well lower sp without doing the spell
+        if(!TryConsumeSoul(uid, spCost, spellCastComp))
+        {
+            _popup.PopupEntity(Loc.GetString("spellcaster-no-sp"), uid, uid);
+            return false;
+        }
+        return true;
+    }
+
     //regens all souls
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-
+        //get everyspellcaster component
         var soulQuery = GetEntityQuery<SpellCasterComponent>();
         var Query = EntityQueryEnumerator<SpellCasterComponent>();
         var curTime = Timing.CurTime;
@@ -87,7 +151,7 @@ public abstract partial class SharedSoulSystem : EntitySystem
             {
                 continue;
             }
-
+            //making sure we dont do this every frame
             if (comp.NextUpdate > curTime)
             {
                 continue;

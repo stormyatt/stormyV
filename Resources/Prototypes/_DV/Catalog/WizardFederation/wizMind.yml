@@ -19,9 +19,9 @@
   id: WizMindKnock
   name: wizmind-knock-name
   description: wizmind-knock-desc
-  productAction: ActionKnock
+  productAction: ActionArcaneKnock
   cost:
-    WizCoin: 25
+    WizCoin: 40
   categories:
   - WizMindOrange
   conditions:

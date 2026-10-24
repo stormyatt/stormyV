@@ -20,7 +20,7 @@
   description: alerts-sunk-claws-desc
 
 - type: alert
-  id: Soul
+  id: SoulEnergy
   icons:
   - sprite: /Textures/_DV/Interface/Alerts/soul.rsi
     state: soul0

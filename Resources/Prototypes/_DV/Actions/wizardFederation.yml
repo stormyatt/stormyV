@@ -1,7 +1,7 @@
 - type: entity
   parent: ActionIntrinsicStore
   id: ActionOpenWizardStore
-  name: Wizard Mind
+  name: Open Wizard Mind
   description: Opens the mind to learn spells.
   components:
   - type: Action
@@ -10,3 +10,20 @@
     icon:
       sprite: Objects/Devices/communication.rsi
       state: old-radio
+
+- type: entity
+  parent: BaseAction
+  id: ActionArcaneKnock
+  name: Knock
+  description: Opens nearby doors. 25sp.
+  components:
+  - type: Action
+    useDelay: 10
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/knock.ogg
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: knock
+  - type: InstantAction
+    event: !type:ArcaneKnockSpellEvent
