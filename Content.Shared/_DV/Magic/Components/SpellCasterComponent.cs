@@ -18,7 +18,7 @@ public sealed partial class SpellCasterComponent : Component
 
     //how much soul points is gained a second
     [DataField, AutoNetworkedField]
-    public double SpRegenRate = 0.25;
+    public double SpRegenRate = 0.125;
 
     /// <summary>
     /// To avoid continuously updating our data we track the last time we updated so we can extrapolate our current soul.

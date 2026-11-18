@@ -4,7 +4,7 @@
   id: WizMindRepulse
   name: wizmind-repulse-name
   description: wizmind-repulse-desc
-  productAction: ActionRepulse
+  productAction: ActionRepulseSpell
   cost:
     WizCoin: 10
   categories:

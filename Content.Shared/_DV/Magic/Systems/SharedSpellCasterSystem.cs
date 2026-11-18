@@ -1,12 +1,16 @@
 using System.Linq;
+using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
 using Content.Shared.Database;
+using Content.Shared.Physics;
+using Content.Shared.Magic;
 using Content.Shared._DV.Magic.Events;
 using Content.Shared._DV.Magic.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
+using Content.Shared.RepulseAttract;
 using Content.Shared.Rounding;
 using Content.Shared.Rejuvenate;
 using Robust.Shared.Timing;
@@ -19,7 +23,10 @@ public abstract class SharedSpellCasterSystem : EntitySystem
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedMagicSystem  _oldMagic = default!;
+    [Dependency] private readonly RepulseAttractSystem _repulse = default!;
     [Dependency] protected readonly IGameTiming Timing = default!;
+    [Dependency] private readonly SharedTransformSystem _xForm = default!;
 
     public override void Initialize()
     {
@@ -28,6 +35,9 @@ public abstract class SharedSpellCasterSystem : EntitySystem
         SubscribeLocalEvent<SpellCasterComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<SpellCasterComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<SpellCasterComponent, RejuvenateEvent>(OnRejuvenate);
+
+        SubscribeLocalEvent<ArcaneKnockSpellEvent>(OnArcaneKnockSpell);
+        SubscribeLocalEvent<RepulseAttractComponent, RepulseSpellEvent>(OnRepulseSpell);
     }
 
     protected virtual void OnShutdown(Entity<SpellCasterComponent> entity, ref ComponentShutdown args)
@@ -126,7 +136,7 @@ public abstract class SharedSpellCasterSystem : EntitySystem
             }
         }
         
-        //this has to be last or well lower sp without doing the spell
+        //this has to be last or we'll lower sp without doing the spell
         if(!TryConsumeSoul(uid, spCost, spellCastComp))
         {
             _popup.PopupEntity(Loc.GetString("spellcaster-no-sp"), uid, uid);
@@ -170,5 +180,30 @@ public abstract class SharedSpellCasterSystem : EntitySystem
             SetSoulAlert(uid, comp);
             Dirty(uid, comp);
         }
+    }
+
+    //event list
+
+    private void OnArcaneKnockSpell(ArcaneKnockSpellEvent args)
+    {
+        if (args.Handled || !BeforeCastRequirmentCheck(args.Performer, 25.0, false))
+        {
+            args.Handled = true;
+            return;
+        }
+        _oldMagic.Knock(args.Performer, args.Range);
+        args.Handled = true;
+    }
+
+    private void OnRepulseSpell(Entity<RepulseAttractComponent> ent, ref RepulseSpellEvent args)
+    {
+        if (args.Handled || !BeforeCastRequirmentCheck(args.Performer, 10.0, false))
+        {
+            args.Handled = true;
+            return;
+        }
+
+        var position = _xForm.GetMapCoordinates(args.Performer);
+        args.Handled = _repulse.TryRepulseAttract(position, args.Performer, ent.Comp.Speed, ent.Comp.Range, ent.Comp.Whitelist, ent.Comp.CollisionMask);
     }
 }
