@@ -16,7 +16,7 @@ public sealed partial class SpellCasterComponent : Component
     [DataField, AutoNetworkedField]
     public double CurrentSp = 100;
 
-    //how much soul points is gained a second
+    //how much soul points is gained a second. for some reasom it regains at double the value of the var.
     [DataField, AutoNetworkedField]
     public double SpRegenRate = 0.125;
 

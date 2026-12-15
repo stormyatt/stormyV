@@ -1,0 +1,41 @@
+- type: entity
+  abstract: true
+  parent: [ BaseItem, BaseMagicalContraband ]
+  id: WeaponSigilBase
+  components:
+  - type: Item
+    size: Small
+  - type: Gun
+    fireRate: 1
+    soundGunshot:
+      path: /Audio/Magic/fireball.ogg
+    projectileSpeed: 25
+  - type: BasicEntityAmmoProvider
+    proto: ProjectileFireball
+    capacity: 99 #you aren't suppose to run out of ammo
+    count: 99
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 0.1
+  - type: SpellSigil
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: WeaponSigilBase
+  id: WeaponSigilIceSpark
+  name: Ice spark sigil
+  description: a sigil ready to fire ice when you attack(2.5sp)
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Magic/Sigils/ice.rsi
+    state: icon
+  - type: Gun
+    fireRate: 5
+    soundGunshot:
+      path: /Audio/Magic/fireball.ogg
+    projectileSpeed: 50
+  - type: BasicEntityAmmoProvider
+    proto: ProjectileIceSpark
+  - type: SpellSigil
+    spellSpCost: 2.5
+

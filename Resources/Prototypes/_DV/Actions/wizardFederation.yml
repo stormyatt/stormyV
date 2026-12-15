@@ -13,9 +13,49 @@
 
 - type: entity
   parent: BaseAction
+  id: ActionDisguiseWandToggle
+  name: Toggle Focus Disguise
+  description: Hide/unhide any basic focus in your hand
+  components:
+  - type: Action
+    useDelay: 2
+    raiseOnAction: true
+    itemIconStyle: BigAction
+    icon:
+      sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:DisguiseFocusEvent
+
+#red
+- type: entity
+  parent: BaseAction
+  id: ActionRetractableItemIceSpark
+  name: Prepare ice spark
+  description: Create a sigil in your hand to cast ice spark.
+  components:
+  - type: Action
+    useDelay: 2
+    raiseOnAction: true
+    itemIconStyle: BigAction
+    icon:
+      sprite: _DV/Objects/Weapons/Magic/Sigils/ice.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:OnRetractableItemActionEvent
+  - type: RetractableItemAction
+    spawnedPrototype: WeaponSigilIceSpark
+    summonSounds:
+      collection: ArtifactUnlockingActivationSuccess # I got nothing better
+    retractSounds:
+      collection: ArtifactUnlockingActivationSuccess # I got nothing better
+
+#yellow
+- type: entity
+  parent: BaseAction
   id: ActionArcaneKnock
   name: Knock
-  description: Opens nearby doors. 25sp.
+  description: unlocks nearby objects.(20sp)
   components:
   - type: Action
     useDelay: 2
@@ -27,26 +67,53 @@
       state: knock
   - type: InstantAction
     event: !type:ArcaneKnockSpellEvent
+      spellSpCost: 20.0
 
+#blue
 - type: entity
   parent: BaseAction
   id: ActionRepulseSpell
   name: Repulse
-  description: Pushes entities away from the user.
+  description: Pushes entities away from the user.(5sp)
   components:
   - type: RepulseAttract
-    speed: 10
+    speed: 20
     range: 5
     whitelist:
       components:
       - MobMover
       - Item
   - type: Action
-    useDelay: 10
+    useDelay: 5
     raiseOnAction: true
     itemIconStyle: BigAction
     icon:
       sprite: Objects/Magic/magicactions.rsi
       state: repulse
   - type: InstantAction
-    event: !type:RepulseSpellEvent
+    event: !type:RepulseAttractSpellEvent
+      spellSpCost: 5.0
+
+- type: entity
+  parent: BaseAction
+  id: ActionAttractSpell
+  name: Attract
+  description: pulls entities away towards the user.(5sp)
+  components:
+  - type: RepulseAttract
+    speed: -20
+    range: 5
+    whitelist:
+      components:
+      - MobMover
+      - Item
+  - type: Action
+    useDelay: 5
+    raiseOnAction: true
+    itemIconStyle: BigAction
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: repulse
+  - type: InstantAction
+    event: !type:RepulseAttractSpellEvent
+      spellSpCost: 5.0

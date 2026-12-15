@@ -2,7 +2,7 @@ using Content.Shared.Actions;
 
 namespace Content.Shared._DV.Magic.Events;
 
-public sealed partial class ArcaneKnockSpellEvent : InstantActionEvent
+public sealed partial class ArcaneKnockSpellEvent : SpellCastEvent
 {
     /// <summary>
     /// The range this spell opens doors in

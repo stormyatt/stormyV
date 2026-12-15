@@ -1,0 +1,22 @@
+- type: listing
+  id: WizMindIceSpark
+  name: wizmind-iceSpark-name
+  description: wizmind-iceSpark-desc
+  productAction: ActionRetractableItemIceSpark
+  cost:
+    WizCoin: 10
+  categories:
+  - WizMindRed
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: WizMindWandIceSpark
+  name: wizmind-wand-iceSpark-name
+  description: wizmind-wand-iceSpark-desc
+  productEntity: WeaponWandIceShock
+  cost:
+    WizCoin: 10
+  categories:
+  - WizMindRed

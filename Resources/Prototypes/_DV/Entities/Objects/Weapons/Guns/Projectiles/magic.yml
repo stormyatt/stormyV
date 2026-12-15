@@ -34,3 +34,25 @@
     repeatable: true
   - type: TimedDespawn
     lifetime: 5
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseBulletTrigger
+  id: ProjectileIceSpark
+  name: Ice spark
+  description: may be a good idea to avoid
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Cold: 10
+        Structural: 25
+  - type: PointLight
+    color: "#22dde0"
+    radius: 3.0
+    energy: 3.0
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Magic/Projectiles/projectiles.rsi
+    layers:
+    - state: iceSpark
+      shader: unshaded    

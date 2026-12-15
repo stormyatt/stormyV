@@ -81,3 +81,23 @@
   id: WizMindOrange
   name: store-category-orange
   priority: 1
+
+- type: storeCategory
+  id: WizMindYellow
+  name: store-category-yellow
+  priority: 2
+
+- type: storeCategory
+  id: WizMindGreen
+  name: store-category-green
+  priority: 3
+
+- type: storeCategory
+  id: WizMindBlue
+  name: store-category-blue
+  priority: 4
+
+- type: storeCategory
+  id: WizMindPurple
+  name: store-category-purple
+  priority: 5

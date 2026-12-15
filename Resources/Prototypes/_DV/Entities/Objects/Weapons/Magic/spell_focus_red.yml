@@ -1,0 +1,32 @@
+- type: entity
+  parent: WeaponWandFocusBase
+  id: WeaponWandIceShock
+  name: Wand of ice spark
+  description: a wand for tossing ice sparks
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Magic/Wands/IceSpark.rsi
+    state: icon
+  - type: Item
+    sprite: _DV/Objects/Weapons/Magic/Wands/IceSpark.rsi
+    storedSprite:
+      sprite: _DV/Objects/Weapons/Magic/Wands/IceSpark.rsi
+      state: storage
+    inhandVisuals:
+      Left:
+        - state: inhand-left
+      right:
+        - state: inhand-right
+  - type: SpellFocus
+    spellSpCost: 2.5
+    rechargeTime: 0.2
+    hasSpell: true
+  - type: Gun
+    fireRate: 5
+    soundGunshot:
+      path: /Audio/Magic/staff_healing.ogg
+  - type: BasicEntityAmmoProvider
+    proto: ProjectileIceSpark
+    capacity: 10
+    count: 10
+  - type: AmmoCounter

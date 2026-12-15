@@ -1,8 +1,8 @@
 - type: entity
   parent: WeaponWandFocusBase
   id: BasicWand
-  name: wand
-  description: a basic wand for casting spells
+  name: Wand
+  description: A basic wand for casting spells
   components:
   - type: Sprite
     sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
@@ -25,6 +25,32 @@
         Blunt: 2
     soundHit:
       collection: MetalThud
+  - type: DisguisableFocus
+    DisguisedName: "ScrewDriver"
+    DisguisedDescription: "Industrial grade torque in a small screwdriving package." 
+    UnDisguisedName: "wand"
+    UnDisguisedDescription: "a basic wand for casting spells"
+    DisguisedItemComp:
+    - type: Item
+      sprite: Objects/Tools/screwdriver.rsi
+      storedRotation: -90
+    UndisguisedItemComp: 
+    - type: Item
+      sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
+      storedSprite:
+        sprite: _DV/Objects/Weapons/Magic/Wands/Basic.rsi
+        state: storage
+      inhandVisuals:
+        Left:
+          - state: inhand-left
+        right:
+          - state: inhand-right
+    components:
+    - type: Tool
+      qualities:
+        - Screwing
+      useSound:
+        collection: Screwdriver
     
 
 - type: entity

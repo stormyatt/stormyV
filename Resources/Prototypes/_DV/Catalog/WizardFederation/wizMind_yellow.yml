@@ -1,0 +1,14 @@
+# yellow
+
+- type: listing
+  id: WizMindKnock
+  name: wizmind-knock-name
+  description: wizmind-knock-desc
+  productAction: ActionArcaneKnock
+  cost:
+    WizCoin: 30
+  categories:
+  - WizMindYellow
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
